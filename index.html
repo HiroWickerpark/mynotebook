@@ -51,7 +51,7 @@
 
 <script>
   let words = [];
-  let currentIndex = 0;
+  let currentIndex = -1;
 
   const wordInput = document.getElementById('wordInput');
   const meaningInput = document.getElementById('meaningInput');
@@ -94,9 +94,12 @@
 
   function nextRandom() {
     if (words.length > 0) {
-      const randomIndex = Math.floor(Math.random() * words.length);
-      startQuestion(randomIndex);
-      showAnswer();
+      let randomIndex;
+      do {
+        randomIndex = Math.floor(Math.random() * words.length);
+      } while (randomIndex === currentIndex && words.length > 1);
+
+      startQuestion(randomIndex); // 答えは表示しない
     }
   }
 
@@ -127,5 +130,6 @@
     });
   });
 </script>
+
 </body>
 </html>
